@@ -1,10 +1,11 @@
-Spring Cloud入门
+#Spring Cloud入门
+---
 前言:
 微服务化的核心就是将传统的一站式应用,根据业务拆分成一个个的小服务.彻底的去耦合.每一个微服务提供单个业务功能服务.一个服务只做一件事.技术角度,就是一个个小而独立的处理过程.类似于进程,能够单独启动或者销毁,拥有自己的数据库.
 简介:
 SpringCloud微服务的一站式式解决方案.是一种基于Http的Restful风格的调用技术.这也是他与dubbo(基于RPC的远程方法调用技术)的不同之处.在我们创建spring cloud之前先回顾spring boot的项目结构以及通过传统maven项目创建过程.........
-1:spring boot创建:
-所谓spring boot其实就是一个启动工具.我们使用传统的创建maven项目的方式依然可以.只要遵从spring boot开发的约定即可.如下:
+##1:spring boot创建:
+>所谓spring boot其实就是一个启动工具.我们使用传统的创建maven项目的方式依然可以.只要遵从spring boot开发的约定即可.如下:
 1.1创建maven项目
 
     引入如下依赖: 有了这个依赖,就说明这个项目是spring boot项目
@@ -17,8 +18,8 @@ SpringCloud微服务的一站式式解决方案.是一种基于Http的Restful风
         <relativePath />
     </parent>
 ```
-    继承了spring boot父工程依赖后,再声明引入spring boot启动相关依赖,如:
-        <!--读取属性配置文件依赖,这样spring将会创建读取文件的上下文 -->
+   >  继承了spring boot父工程依赖后,再声明引入spring boot启动相关依赖,如:
+       ``` <!--读取属性配置文件依赖,这样spring将会创建读取文件的上下文 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-configuration-processor</artifactId>
@@ -28,8 +29,9 @@ SpringCloud微服务的一站式式解决方案.是一种基于Http的Restful风
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
         </dependency>
+```
 有些时候项目已经有了parent依赖.此时使用如下方式
-    <dependencyManagement>
+  ```xml  <dependencyManagement>
         <dependencies>
             <dependency>
                 <!-- Import dependency management from Spring Boot -->
@@ -47,15 +49,16 @@ SpringCloud微服务的一站式式解决方案.是一种基于Http的Restful风
             <artifactId>spring-boot-starter</artifactId>
         </dependency>
     </dependencies>
-​
-注、dependencyManagement与dependencies区别
+​```
+>> 注、dependencyManagement与dependencies区别
 　　dependencyManagement里只是声明依赖，并不实现引入，因此子项目需要显式的声明需要用的依赖。如果不在子项目中声明依赖，是不会从父项目中继承下来的；只有在子项目中写了该依赖项，并且没有指定具体版本，才会从父项目中继承该项，并且version和scope都读取自父pom;另外如果子项目中指定了版本号，那么会使用子项目中指定的jar版本。
 　　dependencies即使在子模块中不写该依赖项，那么子模块仍然会从父项目中继承该依赖项（全部继承）。
 来源： https://www.cnblogs.com/atai/p/6027335.html
-1.2 创建启动工具 
+##1.2 创建启动工具 
 
-        @SpringBootApplication 表明使用此类作为spring boot启动类以及初始化配置类
-        @SpringBootApplication 包含了@EnableAutoConfiguration 以及@ComponentScan 源码如下:
+        **@SpringBootApplication 表明使用此类作为spring boot启动类以及初始化配置类
+        @SpringBootApplication 包含了@EnableAutoConfiguration 以及@ComponentScan 源码如下:**
+```java
 /**
  * Indicates a {@link Configuration configuration} class that declares one or more
  * {@link Bean @Bean} methods and also triggers {@link EnableAutoConfiguration
@@ -88,6 +91,7 @@ public class EurekaServer7001_App {
     }
 ​
 }
+```
 遵从spring boot的项目结构的约定即可成功创建spring boot项目.接下来创建spring cloud项目.........
 2:创建一个Spring cloud应用
 在创建Spring cloud应用之前必须要会使用spring boot .它主要是在spring boot之上进行开发.推荐使用的版本依赖:
